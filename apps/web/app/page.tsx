@@ -314,7 +314,7 @@ export default function Home() {
             </select>
           </label>
           <div className="sf-tools-right">
-            <span className="sf-meta">{live ? `Katalog kota ${TOWNS.find((t) => t.code === town)?.name}` : 'Contoh katalog'}</span>
+            {live ? <span className="sf-meta">Katalog kota {TOWNS.find((t) => t.code === town)?.name}</span> : null}
             <select aria-label="Urutkan" value={sort} onChange={(e) => setSort(e.target.value as Sort)}>
               <option value="default">Urutkan: Rekomendasi</option>
               <option value="low">Harga terendah</option>
