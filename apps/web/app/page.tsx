@@ -182,11 +182,6 @@ export default function Home() {
     });
   }
 
-  function pickCategory(id: string) {
-    setCategory(id);
-    document.getElementById('produk')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
-
   return (
     <div className="sf-root">
       <header className="sf-top">
@@ -258,22 +253,6 @@ export default function Home() {
 
       <Hero />
 
-      <section className="sf-section">
-        <div className="sf-section-head">
-          <h2>Belanja per kategori</h2>
-        </div>
-        <div className="sf-cats">
-          {categories.map((c) => (
-            <button key={c.id} className={`sf-cat ${category === c.id ? 'on' : ''}`} onClick={() => pickCategory(c.id)}>
-              <span className="sf-cat-swatch" style={{ background: CATEGORY_COLOURS[c.id] ?? '#2c6b4f' }} aria-hidden>
-                {c.name.charAt(0)}
-              </span>
-              <span className="sf-cat-name">{c.name}</span>
-            </button>
-          ))}
-        </div>
-      </section>
-
       <section className="sf-section" id="produk">
         <div className="sf-section-head">
           <h2>{category === 'all' ? 'Produk pilihan' : categories.find((c) => c.id === category)?.name}</h2>
@@ -287,12 +266,25 @@ export default function Home() {
         ) : null}
 
         <div className="sf-tools">
-          <span className="sf-meta">{live ? `Katalog kota ${TOWNS.find((t) => t.code === town)?.name}` : 'Contoh katalog'}</span>
-          <select aria-label="Urutkan" value={sort} onChange={(e) => setSort(e.target.value as Sort)}>
-            <option value="default">Urutkan: Rekomendasi</option>
-            <option value="low">Harga terendah</option>
-            <option value="high">Harga tertinggi</option>
-          </select>
+          <label className="sf-dropdown">
+            <span>Kategori</span>
+            <select aria-label="Pilih kategori produk" value={category} onChange={(e) => setCategory(e.target.value)}>
+              <option value="all">Semua kategori</option>
+              {categories.map((c) => (
+                <option key={c.id} value={c.id}>
+                  {c.name}
+                </option>
+              ))}
+            </select>
+          </label>
+          <div className="sf-tools-right">
+            <span className="sf-meta">{live ? `Katalog kota ${TOWNS.find((t) => t.code === town)?.name}` : 'Contoh katalog'}</span>
+            <select aria-label="Urutkan" value={sort} onChange={(e) => setSort(e.target.value as Sort)}>
+              <option value="default">Urutkan: Rekomendasi</option>
+              <option value="low">Harga terendah</option>
+              <option value="high">Harga tertinggi</option>
+            </select>
+          </div>
         </div>
 
         {shown.length === 0 ? (

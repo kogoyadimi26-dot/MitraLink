@@ -96,6 +96,9 @@
 /* Toolbar above products */
 .sf-tools { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
 .sf-tools select { border: 1px solid var(--line, #e6e2d6); border-radius: 8px; padding: 8px 10px; font: inherit; font-size: 14px; background: #fff; cursor: pointer; }
+.sf-tools-right { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-left: auto; }
+.sf-dropdown { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 700; color: var(--sf-ink); }
+.sf-dropdown select { min-width: 220px; font-weight: 600; }
 .sf-demo-note { background: #fff7e0; border: 1px solid #f2d88a; color: #6b4e00; border-radius: 10px; padding: 10px 14px; font-size: 14px; }
 
 /* Product grid */
