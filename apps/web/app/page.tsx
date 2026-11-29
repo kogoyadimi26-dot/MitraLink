@@ -66,32 +66,67 @@ const DEMO: Item[] = [
   { id: 'd26', name: 'Pupuk NPK 50 kg', unit: 'karung', price: 265000, categoryId: 'agri', categoryName: 'Pertanian', distributor: 'CV Sumber Pangan Jaya', demo: true },
 ];
 
-const SLIDES = [
-  {
-    eyebrow: 'Langsung dari distributor kota kamu',
-    title: 'Stok warung diantar, tanpa antre',
-    text: 'Pesan dari distributor terdekat. Bayar langsung ke distributor, tanpa biaya untuk pembeli.',
-    cta: 'Lihat produk',
-    href: '#produk',
-    tone: 'green',
-  },
-  {
-    eyebrow: 'Harga distributor',
-    title: 'Tanpa markup, tanpa biaya aplikasi',
-    text: 'Harga yang kamu lihat adalah harga distributor. Pembeli tidak membayar biaya tambahan.',
-    cta: 'Mulai belanja',
-    href: '#produk',
-    tone: 'amber',
-  },
-  {
-    eyebrow: 'Untuk distributor',
-    title: 'Jual ke ratusan warung di kotamu',
-    text: 'Atur produk, harga, dan ketersediaan dari satu dashboard.',
-    cta: 'Buka dashboard distributor',
-    href: '/distributor/products',
-    tone: 'slate',
-  },
-] as const;
+type HeroSlide = {
+  eyebrow: string;
+  title: string;
+  text: string;
+  cta: string;
+  href: string;
+  tone: 'green' | 'amber' | 'slate';
+  action?: () => void;
+};
+
+/** Hero messages built from the products on screen, so they describe what is actually for sale. */
+function buildHeroSlides(items: Item[], townName: string, live: boolean, onCheapest: () => void): HeroSlide[] {
+  const tag = live ? '' : ' (contoh)';
+  if (items.length === 0) {
+    return [
+      {
+        eyebrow: `Kota ${townName}`,
+        title: 'Belum ada produk tersedia',
+        text: 'Distributor di kota ini belum menampilkan produk. Coba lagi nanti.',
+        cta: 'Lihat produk',
+        href: '#produk',
+        tone: 'green',
+      },
+    ];
+  }
+  const distributors = new Set(items.map((i) => i.distributor)).size;
+  const cheapest = items.reduce((a, b) => (b.price < a.price ? b : a));
+  const counts = new Map<string, { name: string; n: number }>();
+  for (const i of items) {
+    const c = counts.get(i.categoryId);
+    counts.set(i.categoryId, { name: i.categoryName, n: (c?.n ?? 0) + 1 });
+  }
+  const top = Array.from(counts.values()).reduce((a, b) => (b.n > a.n ? b : a));
+  return [
+    {
+      eyebrow: `Kota ${townName}${tag}`,
+      title: `${items.length} produk siap dipesan`,
+      text: `Dari ${distributors} distributor. Bayar langsung ke distributor, tanpa biaya untuk pembeli.`,
+      cta: 'Lihat produk',
+      href: '#produk',
+      tone: 'green',
+    },
+    {
+      eyebrow: `Harga terendah${tag}`,
+      title: `${cheapest.name} mulai ${rupiah(cheapest.price)}`,
+      text: `Per ${cheapest.unit} dari ${cheapest.distributor}.`,
+      cta: 'Lihat harga terendah',
+      href: '#produk',
+      tone: 'amber',
+      action: onCheapest,
+    },
+    {
+      eyebrow: `Kategori terbanyak${tag}`,
+      title: `${top.name}: ${top.n} produk`,
+      text: 'Pilih kategori dari menu Kategori untuk melihat semuanya.',
+      cta: 'Pilih kategori',
+      href: '#produk',
+      tone: 'slate',
+    },
+  ];
+}
 
 export default function Home() {
   const [items, setItems] = useState<Item[]>(DEMO);
@@ -105,6 +140,15 @@ export default function Home() {
   const [toast, setToast] = useState<string | null>(null);
   const [bump, setBump] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const townName = TOWNS.find((t) => t.code === town)?.name ?? '';
+  const heroSlides = useMemo(
+    () =>
+      buildHeroSlides(items, townName, live, () => {
+        setSort('low');
+        setCategory('all');
+      }),
+    [items, townName, live],
+  );
 
   // Load the real catalogue for signed-in users. Other visitors keep the sample products.
   useEffect(() => {
@@ -293,7 +337,7 @@ export default function Home() {
         </div>
       </div>
 
-      <Hero />
+      <Hero slides={heroSlides} />
 
       <section className="sf-section" id="produk">
         <div className="sf-section-head">
@@ -388,44 +432,50 @@ export default function Home() {
   );
 }
 
-function Hero() {
+function Hero({ slides }: { slides: HeroSlide[] }) {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
+  const count = slides.length;
 
   useEffect(() => {
-    if (paused) return;
-    const t = setInterval(() => setIndex((i) => (i + 1) % SLIDES.length), 5000);
+    if (paused || count < 2) return;
+    const t = setInterval(() => setIndex((i) => (i + 1) % count), 5000);
     return () => clearInterval(t);
-  }, [paused]);
+  }, [paused, count]);
 
-  const s = SLIDES[index] ?? SLIDES[0];
+  const fallback: HeroSlide = { eyebrow: 'MitraLink', title: 'Selamat datang', text: '', cta: 'Lihat produk', href: '#produk', tone: 'green' };
+  const current = slides[index % count] ?? slides[0] ?? fallback;
   return (
     <section
-      className={`sf-hero sf-tone-${s.tone}`}
+      className={`sf-hero sf-tone-${current.tone}`}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       aria-roledescription="carousel"
-      aria-label="Sorotan"
+      aria-label="Sorotan produk"
     >
-      <div className="sf-hero-copy" key={index}>
-        <p className="sf-eyebrow">{s.eyebrow}</p>
-        <h1>{s.title}</h1>
-        <p>{s.text}</p>
-        <Link href={s.href} className="sf-btn-cta">
-          {s.cta}
-        </Link>
+      <div className="sf-hero-copy" key={`${index}-${current.title}`}>
+        <p className="sf-eyebrow">{current.eyebrow}</p>
+        <h1>{current.title}</h1>
+        <p>{current.text}</p>
+        <a href={current.href} onClick={current.action} className="sf-btn-cta">
+          {current.cta}
+        </a>
       </div>
-      <button className="sf-arrow left" aria-label="Sebelumnya" onClick={() => setIndex((i) => (i - 1 + SLIDES.length) % SLIDES.length)}>
-        ‹
-      </button>
-      <button className="sf-arrow right" aria-label="Berikutnya" onClick={() => setIndex((i) => (i + 1) % SLIDES.length)}>
-        ›
-      </button>
-      <div className="sf-dots">
-        {SLIDES.map((_, i) => (
-          <button key={i} className={i === index ? 'on' : ''} aria-label={`Slide ${i + 1}`} onClick={() => setIndex(i)} />
-        ))}
-      </div>
+      {count > 1 ? (
+        <>
+          <button className="sf-arrow left" aria-label="Sebelumnya" onClick={() => setIndex((i) => (i - 1 + count) % count)}>
+            ‹
+          </button>
+          <button className="sf-arrow right" aria-label="Berikutnya" onClick={() => setIndex((i) => (i + 1) % count)}>
+            ›
+          </button>
+          <div className="sf-dots">
+            {slides.map((_, i) => (
+              <button key={i} className={i === index % count ? 'on' : ''} aria-label={`Slide ${i + 1}`} onClick={() => setIndex(i)} />
+            ))}
+          </div>
+        </>
+      ) : null}
     </section>
   );
 }
