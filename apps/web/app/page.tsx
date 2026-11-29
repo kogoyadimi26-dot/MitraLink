@@ -30,6 +30,7 @@ const CATEGORY_COLOURS: Record<string, string> = {
   kebersihan: '#7a4e7e',
   'alat-tulis': '#9b5d3e',
   snack: '#8a5a2b',
+  construction: '#6b5a3e',
 };
 
 // Sample products shown only when the catalogue is not available (not signed in, or Supabase not set up).
@@ -46,6 +47,14 @@ const DEMO: Item[] = [
   { id: 'd10', name: 'Pensil 2B (isi 12)', unit: 'kotak', price: 18000, categoryId: 'alat-tulis', categoryName: 'Alat tulis', distributor: 'Toko Pelita Ilmu', demo: true },
   { id: 'd11', name: 'Biskuit kelapa 300 g', unit: 'dus', price: 96000, categoryId: 'snack', categoryName: 'Snack', distributor: 'UD Mandiri Papua', demo: true },
   { id: 'd12', name: 'Mie instan goreng (isi 40)', unit: 'dus', price: 118000, categoryId: 'snack', categoryName: 'Snack', distributor: 'CV Sumber Pangan Jaya', demo: true },
+  { id: 'd13', name: 'Semen Portland 50 kg', unit: 'sak', price: 68000, categoryId: 'construction', categoryName: 'Bahan bangunan', distributor: 'CV Karya Bangun Papua', demo: true },
+  { id: 'd14', name: 'Besi beton ulir 10 mm (12 m)', unit: 'batang', price: 98000, categoryId: 'construction', categoryName: 'Bahan bangunan', distributor: 'CV Karya Bangun Papua', demo: true },
+  { id: 'd15', name: 'Batu bata press', unit: 'buah', price: 1200, categoryId: 'construction', categoryName: 'Bahan bangunan', distributor: 'UD Mandiri Papua', demo: true },
+  { id: 'd16', name: 'Pasir cor (per karung)', unit: 'karung', price: 35000, categoryId: 'construction', categoryName: 'Bahan bangunan', distributor: 'UD Mandiri Papua', demo: true },
+  { id: 'd17', name: 'Seng gelombang 0,30 mm (1,8 m)', unit: 'lembar', price: 52000, categoryId: 'construction', categoryName: 'Bahan bangunan', distributor: 'CV Karya Bangun Papua', demo: true },
+  { id: 'd18', name: 'Pipa PVC 1/2 inci (4 m)', unit: 'batang', price: 38000, categoryId: 'construction', categoryName: 'Bahan bangunan', distributor: 'CV Karya Bangun Papua', demo: true },
+  { id: 'd19', name: 'Cat tembok interior 5 kg', unit: 'kaleng', price: 142000, categoryId: 'construction', categoryName: 'Bahan bangunan', distributor: 'Toko Pelita Ilmu', demo: true },
+  { id: 'd20', name: 'Paku 5 cm (1 kg)', unit: 'kg', price: 24000, categoryId: 'construction', categoryName: 'Bahan bangunan', distributor: 'UD Mandiri Papua', demo: true },
 ];
 
 const SLIDES = [
