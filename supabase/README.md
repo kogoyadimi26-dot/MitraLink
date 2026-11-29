@@ -10,6 +10,7 @@ Applied in order. Each file is the final state for its area.
 |---|---|
 | `migrations/20261119000001_core_tables.sql` | Enums, all tables from product spec section 7, constraints, indexes |
 | `migrations/20261119000002_reference_data.sql` | Towns J and W (active), categories and rates, Rp25,000 minimum, transition rules |
+| `migrations/20261119000013_construction_category.sql` | Category `construction` (Bahan bangunan), rate 2.5% as a placeholder until the founder confirms it |
 | `migrations/20261119000003_security_rls.sql` | Row-level security on every table, helper functions, grants, append-only audit and event tables |
 | `migrations/20261119000004_business_functions.sql` | `place_order`, `transition_order`, commission, order codes, restricted-goods guard, config audit |
 | `migrations/20261119000005_phase2_onboarding.sql` | Phase 2: `register_buyer`, `create_agent`, `register_distributor`, `approve_distributor`, `reject_distributor`; distributor documents (storage paths only); rejection reason |
