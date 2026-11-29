@@ -301,12 +301,6 @@ export default function Home() {
           <span className="sf-meta">{shown.length} produk</span>
         </div>
 
-        {!live ? (
-          <div className="sf-demo-note" style={{ marginBottom: 14 }}>
-            Ini contoh produk. Masuk sebagai pembeli untuk melihat katalog {TOWNS.find((t) => t.code === town)?.name} yang sebenarnya.
-          </div>
-        ) : null}
-
         <div className="sf-tools">
           <label className="sf-dropdown">
             <span>Kategori</span>
