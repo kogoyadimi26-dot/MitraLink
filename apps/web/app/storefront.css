@@ -33,8 +33,23 @@
 
 /* Sub navigation */
 .sf-sub { background: var(--sf-sub); color: #fff; width: 100vw; margin-left: calc(50% - 50vw); }
-.sf-sub-inner { max-width: 1120px; margin: 0 auto; display: flex; align-items: center; gap: 4px; padding: 0 16px; overflow-x: auto; scrollbar-width: none; }
-.sf-sub-inner::-webkit-scrollbar { display: none; }
+.sf-sub-inner { max-width: 1120px; margin: 0 auto; display: flex; align-items: center; gap: 4px; padding: 0 16px; flex-wrap: wrap; }
+.sf-menu { position: relative; }
+.sf-menu-btn {
+  background: none; border: 1px solid transparent; color: #fff; font: inherit; font-size: 14px; font-weight: 700;
+  padding: 9px 10px; border-radius: 6px; cursor: pointer; white-space: nowrap;
+}
+.sf-menu-btn:hover, .sf-menu-btn.on { background: #ffffff1f; border-color: #ffffff55; }
+.sf-menu-panel {
+  position: absolute; top: calc(100% + 6px); left: 0; z-index: 45; min-width: 230px; background: #fff; color: var(--sf-ink);
+  border-radius: 12px; padding: 6px; box-shadow: 0 14px 30px rgba(0, 0, 0, 0.2); display: grid; gap: 2px; animation: rise 0.15s ease both;
+}
+.sf-menu-panel button {
+  text-align: left; background: none; border: none; font: inherit; font-size: 14px; font-weight: 600; color: var(--sf-ink);
+  padding: 9px 12px; border-radius: 8px; cursor: pointer;
+}
+.sf-menu-panel button:hover { background: #e5efe9; color: var(--sf-top); }
+.sf-menu-panel button.on { background: var(--sf-top); color: #fff; }
 .sf-sub button {
   flex: 0 0 auto; background: none; border: 1px solid transparent; color: #fff; font: inherit; font-size: 14px; font-weight: 600;
   padding: 9px 10px; border-radius: 6px; cursor: pointer; white-space: nowrap;

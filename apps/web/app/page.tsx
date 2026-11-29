@@ -31,6 +31,9 @@ const CATEGORY_COLOURS: Record<string, string> = {
   'alat-tulis': '#9b5d3e',
   snack: '#8a5a2b',
   construction: '#6b5a3e',
+  health: '#3d6a7a',
+  clothing: '#6a4f8a',
+  agri: '#5a7a2c',
 };
 
 // Sample products shown only when the catalogue is not available (not signed in, or Supabase not set up).
@@ -55,6 +58,12 @@ const DEMO: Item[] = [
   { id: 'd18', name: 'Pipa PVC 1/2 inci (4 m)', unit: 'batang', price: 38000, categoryId: 'construction', categoryName: 'Bahan bangunan', distributor: 'CV Karya Bangun Papua', demo: true },
   { id: 'd19', name: 'Cat tembok interior 5 kg', unit: 'kaleng', price: 142000, categoryId: 'construction', categoryName: 'Bahan bangunan', distributor: 'Toko Pelita Ilmu', demo: true },
   { id: 'd20', name: 'Paku 5 cm (1 kg)', unit: 'kg', price: 24000, categoryId: 'construction', categoryName: 'Bahan bangunan', distributor: 'UD Mandiri Papua', demo: true },
+  { id: 'd21', name: 'Vitamin C 500 mg (isi 10)', unit: 'strip', price: 9000, categoryId: 'health', categoryName: 'Kesehatan', distributor: 'Toko Pelita Ilmu', demo: true },
+  { id: 'd22', name: 'Masker medis (isi 50)', unit: 'dus', price: 45000, categoryId: 'health', categoryName: 'Kesehatan', distributor: 'UD Mandiri Papua', demo: true },
+  { id: 'd23', name: 'Kaos oblong katun', unit: 'lusin', price: 135000, categoryId: 'clothing', categoryName: 'Pakaian', distributor: 'Toko Pelita Ilmu', demo: true },
+  { id: 'd24', name: 'Sepatu boots karet', unit: 'pasang', price: 85000, categoryId: 'clothing', categoryName: 'Pakaian', distributor: 'UD Mandiri Papua', demo: true },
+  { id: 'd25', name: 'Bibit jagung hibrida 1 kg', unit: 'kg', price: 110000, categoryId: 'agri', categoryName: 'Pertanian', distributor: 'CV Sumber Pangan Jaya', demo: true },
+  { id: 'd26', name: 'Pupuk NPK 50 kg', unit: 'karung', price: 265000, categoryId: 'agri', categoryName: 'Pertanian', distributor: 'CV Sumber Pangan Jaya', demo: true },
 ];
 
 const SLIDES = [
@@ -95,6 +104,7 @@ export default function Home() {
   const [cartOpen, setCartOpen] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
   const [bump, setBump] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   // Load the real catalogue for signed-in users. Other visitors keep the sample products.
   useEffect(() => {
@@ -237,11 +247,43 @@ export default function Home() {
           <button className={category === 'all' ? 'on' : ''} onClick={() => setCategory('all')}>
             Semua produk
           </button>
-          {categories.map((c) => (
-            <button key={c.id} className={category === c.id ? 'on' : ''} onClick={() => setCategory(c.id)}>
-              {c.name}
+          <div className="sf-menu">
+            <button
+              className={`sf-menu-btn ${category !== 'all' ? 'on' : ''}`}
+              aria-expanded={menuOpen}
+              aria-haspopup="menu"
+              onClick={() => setMenuOpen((o) => !o)}
+            >
+              Kategori {menuOpen ? '▴' : '▾'}
             </button>
-          ))}
+            {menuOpen ? (
+              <div className="sf-menu-panel" role="menu">
+                <button
+                  role="menuitem"
+                  className={category === 'all' ? 'on' : ''}
+                  onClick={() => {
+                    setCategory('all');
+                    setMenuOpen(false);
+                  }}
+                >
+                  Semua kategori
+                </button>
+                {categories.map((c) => (
+                  <button
+                    key={c.id}
+                    role="menuitem"
+                    className={category === c.id ? 'on' : ''}
+                    onClick={() => {
+                      setCategory(c.id);
+                      setMenuOpen(false);
+                    }}
+                  >
+                    {c.name}
+                  </button>
+                ))}
+              </div>
+            ) : null}
+          </div>
           <span className="sf-sep" aria-hidden />
           {TOWNS.map((t) => (
             <button key={t.code} className={town === t.code ? 'on' : ''} onClick={() => setTown(t.code)}>
