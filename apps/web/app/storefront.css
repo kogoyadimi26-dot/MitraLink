@@ -41,15 +41,17 @@
 }
 .sf-menu-btn:hover, .sf-menu-btn.on { background: #ffffff1f; border-color: #ffffff55; }
 .sf-menu-panel {
-  position: absolute; top: calc(100% + 6px); left: 0; z-index: 45; min-width: 230px; background: #fff; color: var(--sf-ink);
+  position: absolute; top: calc(100% + 6px); left: 0; z-index: 45; min-width: 230px; max-height: 70vh; overflow-y: auto;
+  background: #fff; color: var(--sf-ink); border: 1px solid #dcd8cc;
   border-radius: 12px; padding: 6px; box-shadow: 0 14px 30px rgba(0, 0, 0, 0.2); display: grid; gap: 2px; animation: rise 0.15s ease both;
 }
-.sf-menu-panel button {
+/* Selectors include .sf-sub so they override the bar's white button text. */
+.sf-sub .sf-menu-panel button {
   text-align: left; background: none; border: none; font: inherit; font-size: 14px; font-weight: 600; color: var(--sf-ink);
-  padding: 9px 12px; border-radius: 8px; cursor: pointer;
+  padding: 9px 12px; border-radius: 8px; cursor: pointer; white-space: nowrap; width: 100%;
 }
-.sf-menu-panel button:hover { background: #e5efe9; color: var(--sf-top); }
-.sf-menu-panel button.on { background: var(--sf-top); color: #fff; }
+.sf-sub .sf-menu-panel button:hover { background: #e5efe9; color: var(--sf-top); border: none; }
+.sf-sub .sf-menu-panel button.on { background: var(--sf-top); color: #fff; border: none; }
 .sf-sub button {
   flex: 0 0 auto; background: none; border: 1px solid transparent; color: #fff; font: inherit; font-size: 14px; font-weight: 600;
   padding: 9px 10px; border-radius: 6px; cursor: pointer; white-space: nowrap;
