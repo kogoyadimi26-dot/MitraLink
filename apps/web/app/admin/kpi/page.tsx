@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import RoleGate from '@/components/RoleGate';
 import { getSupabase } from '@/lib/supabase';
-import { jakartaDate, ui } from '@/lib/ui';
+import { jakartaDate } from '@/lib/ui';
 
 type KpiRow = { metric: string; value: number | null; target: number | null; unit: string };
 
@@ -30,10 +30,12 @@ function Kpi() {
   const [to, setTo] = useState(jakartaDate(0));
   const [rows, setRows] = useState<KpiRow[] | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [loading, setLoading] = useState(false);
 
   async function load() {
     const supabase = getSupabase();
     if (!supabase) return;
+    setLoading(true);
     const { data, error: rpcError } = await supabase.rpc('kpi_report', { p_from: from, p_to: to });
     if (rpcError) {
       setError(rpcError.message);
@@ -42,6 +44,7 @@ function Kpi() {
       setError(null);
       setRows((data as KpiRow[]) ?? []);
     }
+    setLoading(false);
   }
 
   useEffect(() => {
@@ -51,33 +54,59 @@ function Kpi() {
   }, []);
 
   return (
-    <section style={ui.page}>
-      <h1>Laporan KPI</h1>
-      <div style={ui.row}>
-        <label>Dari <input type="date" style={ui.input} value={from} onChange={(e) => setFrom(e.target.value)} /></label>
-        <label>Sampai <input type="date" style={ui.input} value={to} onChange={(e) => setTo(e.target.value)} /></label>
-        <button style={ui.button} onClick={load}>Tampilkan</button>
+    <section className="stack-lg">
+      <header className="page-head">
+        <div>
+          <p className="eyebrow">Admin</p>
+          <h1 className="page-title">Laporan KPI</h1>
+          <p className="muted">Angka utama dibanding target untuk periode yang dipilih.</p>
+        </div>
+      </header>
+
+      <div className="ad-card">
+        <div className="ad-toolbar">
+          <label className="field">
+            <span className="field-label">Dari</span>
+            <input type="date" className="input" value={from} onChange={(e) => setFrom(e.target.value)} />
+          </label>
+          <label className="field">
+            <span className="field-label">Sampai</span>
+            <input type="date" className="input" value={to} onChange={(e) => setTo(e.target.value)} />
+          </label>
+          <button className="btn btn-primary" onClick={load} disabled={loading}>
+            {loading ? 'Memuat...' : 'Tampilkan'}
+          </button>
+        </div>
       </div>
-      {error ? <p style={ui.error}>{error}</p> : null}
+
+      {error ? <div className="alert alert-err">{error}</div> : null}
+
       {rows ? (
-        <table style={ui.table}>
-          <thead>
-            <tr>
-              <th style={ui.th}>Metrik</th>
-              <th style={{ ...ui.th, ...ui.right }}>Nilai</th>
-              <th style={{ ...ui.th, ...ui.right }}>Target</th>
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((r) => (
-              <tr key={r.metric}>
-                <td style={ui.td}>{LABELS[r.metric] ?? r.metric}</td>
-                <td style={{ ...ui.td, ...ui.right }}>{r.value ?? '—'}</td>
-                <td style={{ ...ui.td, ...ui.right }}>{r.target ?? '—'}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <div className="ad-kpi-grid">
+          {rows.map((r) => {
+            const hasBar = r.value !== null && r.target !== null && r.target > 0;
+            const pct = hasBar ? Math.min(100, ((r.value ?? 0) / (r.target ?? 1)) * 100) : 0;
+            return (
+              <div key={r.metric} className="ad-kpi">
+                <span className="ad-kpi-label">{LABELS[r.metric] ?? r.metric}</span>
+                <span className="ad-kpi-value">
+                  {r.value ?? '—'}
+                  {r.unit && r.unit !== '%' && r.value !== null ? <small className="muted"> {r.unit}</small> : null}
+                </span>
+                {hasBar ? (
+                  <>
+                    <div className="ad-bar" role="meter" aria-valuenow={Math.round(pct)} aria-valuemin={0} aria-valuemax={100}>
+                      <span style={{ width: `${pct}%` }} />
+                    </div>
+                    <span className="muted">Target {r.target}{r.unit === '%' ? '%' : ''}</span>
+                  </>
+                ) : (
+                  <span className="muted">Target {r.target ?? '—'}</span>
+                )}
+              </div>
+            );
+          })}
+        </div>
       ) : null}
     </section>
   );

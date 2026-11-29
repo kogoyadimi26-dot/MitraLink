@@ -1,0 +1,88 @@
+/* Admin pages: shared look. Uses the base classes in app/globals.css (buttons, inputs, badges, stats, empty states). */
+
+.ad-shell { display: grid; gap: 24px; }
+
+/* Admin top bar reuses .topbar; these tweak the badge and active link. */
+.ad-badge-admin {
+  display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 700;
+  background: #173b2f; color: #fff; margin-left: 4px;
+}
+.nav a.ad-active { background: var(--brand); color: #fff; }
+
+/* Home tiles */
+.ad-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+.ad-tile {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; text-decoration: none;
+  color: var(--ink); display: grid; gap: 8px; box-shadow: var(--shadow); transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s;
+  animation: rise 0.3s ease both;
+}
+.ad-tile:hover { transform: translateY(-2px); box-shadow: var(--shadow-lift); border-color: #2c6b4f55; }
+.ad-tile-icon {
+  width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--brand-soft); color: var(--brand); font-weight: 800;
+}
+.ad-tile h3 { font-size: 16px; font-weight: 700; }
+.ad-tile p { font-size: 14px; color: var(--muted); }
+
+/* Section cards and tables */
+.ad-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); display: grid; gap: 14px; }
+.ad-card-title { font-size: 15px; font-weight: 700; }
+.ad-toolbar { display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap; }
+.ad-toolbar .field { min-width: 150px; }
+.ad-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.ad-chip {
+  padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font: inherit; font-size: 13px; font-weight: 600;
+  color: var(--ink); cursor: pointer; transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.ad-chip:hover { border-color: var(--brand); color: var(--brand); }
+.ad-chip.on { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+.ad-table-wrap { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: auto; box-shadow: var(--shadow); }
+.ad-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.ad-table th {
+  text-align: left; padding: 12px 14px; font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em;
+  background: #faf9f4; border-bottom: 1px solid var(--line); position: sticky; top: 0;
+}
+.ad-table td { padding: 12px 14px; border-bottom: 1px solid #efece2; vertical-align: middle; }
+.ad-table tr:last-child td { border-bottom: none; }
+.ad-table tbody tr { transition: background 0.12s; }
+.ad-table tbody tr:hover { background: #fbfaf6; }
+.ad-num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ad-code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; }
+.ad-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.ad-actions .input { width: auto; min-width: 150px; padding: 7px 10px; font-size: 14px; }
+
+/* Status pills */
+.pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; background: #eeeee8; color: #4b5450; }
+.pill::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.pill-ok { background: var(--brand-soft); color: var(--brand); }
+.pill-warn { background: var(--warn-soft); color: var(--warn); }
+.pill-danger { background: var(--danger-soft); color: var(--danger); }
+.pill-info { background: #e3ebf5; color: #3d5a80; }
+
+/* Alerts (replace the old inline messages) */
+.alert { padding: 10px 14px; border-radius: 10px; font-size: 14px; font-weight: 500; border: 1px solid transparent; }
+.alert-ok { background: var(--brand-soft); color: var(--brand); border-color: #c7dccf; }
+.alert-err { background: var(--danger-soft); color: var(--danger); border-color: #efcfc7; }
+
+/* Summary numbers */
+.ad-summary { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; }
+.ad-summary .stat { box-shadow: var(--shadow); }
+
+/* Approvals */
+.ad-approval { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; display: grid; gap: 12px; box-shadow: var(--shadow); animation: rise 0.3s ease both; }
+.ad-approval-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
+.ad-approval h3 { font-size: 16px; font-weight: 700; }
+
+/* KPI cards */
+.ad-kpi-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+.ad-kpi { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; display: grid; gap: 8px; box-shadow: var(--shadow); animation: rise 0.3s ease both; }
+.ad-kpi-label { font-size: 13px; color: var(--muted); font-weight: 600; }
+.ad-kpi-value { font-size: 28px; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.ad-bar { height: 8px; border-radius: 999px; background: #efece2; overflow: hidden; }
+.ad-bar > span { display: block; height: 100%; border-radius: 999px; background: var(--brand); transition: width 0.5s ease; }
+.ad-bar.warn > span { background: var(--warn); }
+.ad-bar.bad > span { background: var(--danger); }
+
+@media (max-width: 640px) {
+  .ad-table th, .ad-table td { padding: 10px 10px; }
+}
