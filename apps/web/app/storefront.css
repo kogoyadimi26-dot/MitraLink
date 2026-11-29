@@ -2,7 +2,11 @@
 .sf-root { --sf-top: #173b2f; --sf-sub: #1f4d3c; --sf-accent: #f2b233; --sf-accent-ink: #2a1d00; --sf-ink: #1d2623; }
 
 /* Top bar */
-.sf-top { position: sticky; top: 0; z-index: 30; margin: -20px -16px 0; background: var(--sf-top); color: #fff; }
+/* Full-bleed bars: break out of the centred page column to span the whole window. */
+.sf-top {
+  position: sticky; top: 0; z-index: 30; margin: -20px 0 0 calc(50% - 50vw); width: 100vw;
+  background: var(--sf-top); color: #fff; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
 .sf-top-inner { display: flex; align-items: center; gap: 14px; padding: 10px 16px; flex-wrap: wrap; max-width: 1120px; margin: 0 auto; }
 .sf-logo { color: #fff; text-decoration: none; font-weight: 800; font-size: 22px; letter-spacing: -0.01em; white-space: nowrap; }
 .sf-logo span { color: var(--sf-accent); }
@@ -28,7 +32,7 @@
 .sf-cart-count.bump { animation: bump 0.35s ease; }
 
 /* Sub navigation */
-.sf-sub { background: var(--sf-sub); color: #fff; }
+.sf-sub { background: var(--sf-sub); color: #fff; width: 100vw; margin-left: calc(50% - 50vw); }
 .sf-sub-inner { max-width: 1120px; margin: 0 auto; display: flex; align-items: center; gap: 4px; padding: 0 16px; overflow-x: auto; scrollbar-width: none; }
 .sf-sub-inner::-webkit-scrollbar { display: none; }
 .sf-sub button {
@@ -152,7 +156,6 @@
 @keyframes bump { 0% { transform: scale(1); } 40% { transform: scale(1.25); } 100% { transform: scale(1); } }
 
 @media (max-width: 760px) {
-  .sf-top { margin: -20px -16px 0; }
   .sf-search { order: 3; flex-basis: 100%; }
   .sf-hero { padding: 28px 22px 44px; min-height: 280px; }
   .sf-hero h1 { font-size: 26px; }
